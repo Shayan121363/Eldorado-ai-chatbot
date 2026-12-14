@@ -3,7 +3,5 @@ venv/
 .venv/
 __pycache__/
 *.pyc
-data/*.json
-vectorstore/*.json
 vectorstore/*.faiss
 vectorstore/*.pkl

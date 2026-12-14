@@ -15,7 +15,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 
-from backend.config import KNOWLEDGE_FILE, settings
+from backend.config import BUNDLED_KNOWLEDGE_FILE, KNOWLEDGE_FILE, settings
 from backend.rag import SUGGESTED_QUESTIONS, generate_answer
 from backend.scraper import scrape_eldorado_page
 from backend.vectorstore import build_and_save_vectorstore, vectorstore_exists
@@ -38,6 +38,7 @@ app.add_middleware(
         "http://localhost:5500",
         "http://127.0.0.1:5500",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -123,7 +124,7 @@ async def health_check() -> HealthResponse:
     llm_configured = bool(key and key != "your_gemini_api_key_here")
     return HealthResponse(
         status="ok",
-        knowledge_cached=KNOWLEDGE_FILE.exists(),
+        knowledge_cached=KNOWLEDGE_FILE.exists() or BUNDLED_KNOWLEDGE_FILE.exists(),
         vectorstore_ready=vectorstore_exists(),
         llm_configured=llm_configured,
         chat_model=settings.gemini_chat_model,

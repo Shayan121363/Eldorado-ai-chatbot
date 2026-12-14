@@ -7,16 +7,25 @@ from typing import Any
 
 from langchain_core.vectorstores import InMemoryVectorStore
 
-from backend.config import VECTORSTORE_DIR, settings
+from backend.config import BUNDLED_VECTORSTORE_DIR, VECTORSTORE_DIR, settings
 from backend.embeddings import get_embeddings, split_knowledge_into_documents
 from backend.scraper import load_saved_knowledge, scrape_eldorado_page
 
 VECTORSTORE_FILE: Path = VECTORSTORE_DIR / "index.json"
+BUNDLED_VECTORSTORE_FILE: Path = BUNDLED_VECTORSTORE_DIR / "index.json"
+
+
+def _resolve_vectorstore_file() -> Path | None:
+    """Return the active vectorstore file path (writable /tmp first, then bundled)."""
+    for path in (VECTORSTORE_FILE, BUNDLED_VECTORSTORE_FILE):
+        if path.exists():
+            return path
+    return None
 
 
 def vectorstore_exists() -> bool:
     """Return True if a persisted vector store file exists on disk."""
-    return VECTORSTORE_FILE.exists()
+    return _resolve_vectorstore_file() is not None
 
 
 def build_and_save_vectorstore(
@@ -43,13 +52,14 @@ def build_and_save_vectorstore(
 
 def load_vectorstore() -> InMemoryVectorStore:
     """Load the persisted vector store from disk."""
-    if not vectorstore_exists():
+    vs_file = _resolve_vectorstore_file()
+    if vs_file is None:
         raise FileNotFoundError(
             "Vector store not found. Run POST /refresh-knowledge or build the index first."
         )
 
     embeddings = get_embeddings()
-    return InMemoryVectorStore.load(str(VECTORSTORE_FILE), embeddings)
+    return InMemoryVectorStore.load(str(vs_file), embeddings)
 
 
 def retrieve_relevant_context(query: str, k: int | None = None) -> list[dict[str, Any]]:

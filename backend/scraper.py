@@ -12,7 +12,7 @@ from urllib.robotparser import RobotFileParser
 import requests
 from bs4 import BeautifulSoup, Tag
 
-from backend.config import KNOWLEDGE_FILE, settings
+from backend.config import BUNDLED_KNOWLEDGE_FILE, KNOWLEDGE_FILE, settings
 
 
 def _clean_text(text: str) -> str:
@@ -159,10 +159,11 @@ def scrape_eldorado_page(url: str | None = None) -> dict[str, Any]:
 
 
 def load_saved_knowledge() -> dict[str, Any] | None:
-    """Load previously scraped knowledge from disk if available."""
-    if not KNOWLEDGE_FILE.exists():
-        return None
-    return json.loads(KNOWLEDGE_FILE.read_text(encoding="utf-8"))
+    """Load previously scraped knowledge from writable storage or bundled repo data."""
+    for path in (KNOWLEDGE_FILE, BUNDLED_KNOWLEDGE_FILE):
+        if path.exists():
+            return json.loads(path.read_text(encoding="utf-8"))
+    return None
 
 
 if __name__ == "__main__":
