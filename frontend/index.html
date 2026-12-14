@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eldorado AI Assistant — Fortnite Boosting Support</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Clean Client Demo Host Page -->
+  <main class="demo-page">
+    <div class="demo-card">
+      <span class="demo-badge">⚡ Standalone RAG Chatbot Demo</span>
+      <h1>Eldorado<span>.gg</span> Fortnite Boosting AI</h1>
+      <p>
+        This standalone assistant answers questions using publicly available information from
+        <strong>Eldorado.gg's Fortnite Boosting</strong> page — including Rank Boosting,
+        Save The World Boosting, and how to place an order.
+      </p>
+      <div class="demo-meta">
+        <div><strong>Backend API:</strong> FastAPI + LangChain + ChromaDB</div>
+        <div><strong>Grounding:</strong> Strict context-only answers (no invented prices)</div>
+      </div>
+      <button id="demo-open-widget" class="demo-cta" type="button">
+        Open Eldorado AI Assistant →
+      </button>
+    </div>
+  </main>
+
+  <!-- Floating Chat Widget -->
+  <div id="eld-widget-root" class="eld-widget-root" aria-live="polite">
+    <!-- Floating Chat Window (closed by default) -->
+    <section
+      id="eld-chat-window"
+      class="eld-chat-window"
+      role="dialog"
+      aria-label="Eldorado AI Assistant"
+      aria-hidden="true"
+    >
+      <header class="eld-header">
+        <div class="eld-header-info">
+          <div class="eld-avatar" aria-hidden="true">⚡</div>
+          <div>
+            <h2 class="eld-header-title">Eldorado AI Assistant</h2>
+            <p class="eld-header-status">
+              <span id="eld-status-dot" class="eld-status-dot"></span>
+              <span id="eld-status-text">Connecting...</span>
+            </p>
+          </div>
+        </div>
+        <div class="eld-header-actions">
+          <button
+            id="eld-clear-btn"
+            class="eld-icon-btn"
+            type="button"
+            title="Clear conversation"
+            aria-label="Clear conversation"
+          >
+            ↺
+          </button>
+          <button
+            id="eld-close-btn"
+            class="eld-icon-btn"
+            type="button"
+            title="Close chat"
+            aria-label="Close chat"
+          >
+            ✕
+          </button>
+        </div>
+      </header>
+
+      <div id="eld-messages" class="eld-messages"></div>
+
+      <div id="eld-suggestions" class="eld-suggestions" aria-label="Suggested questions"></div>
+
+      <form id="eld-form" class="eld-input-bar" autocomplete="off">
+        <input
+          id="eld-input"
+          class="eld-input"
+          type="text"
+          maxlength="1000"
+          placeholder="Ask about Fortnite boosting..."
+          aria-label="Type your message"
+        />
+        <button
+          id="eld-send-btn"
+          class="eld-send-btn"
+          type="submit"
+          aria-label="Send message"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- Circular Floating Launcher Button -->
+    <button
+      id="eld-launcher"
+      class="eld-launcher"
+      type="button"
+      aria-label="Open Eldorado AI Assistant"
+      aria-expanded="false"
+      aria-controls="eld-chat-window"
+    >
+      <svg id="eld-launcher-icon-chat" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <svg id="eld-launcher-icon-close" class="eld-hidden" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <script src="/static/widget.js"></script>
+</body>
+</html>
